@@ -139,6 +139,11 @@ module.exports = function isGlob(str, options) {
     return true;
   }
 
+  // Single '?' is a valid glob pattern matching any single character
+  if (str === '?') {
+    return true;
+  }
+
   var check = strictCheck;
 
   // optionally relax check
