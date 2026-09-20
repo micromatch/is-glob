@@ -22,6 +22,13 @@ var strictCheck = function(str) {
       return true;
     }
 
+    // Single-char glob wildcard. Strict mode still ignores '?' mid-word
+    // (e.g. "who?") to reduce false positives, but a '?' at the start of
+    // the pattern or a path segment is a real glob (issue #21).
+    if (str[index] === '?' && (index === 0 || str[index - 1] === '/' || str[index - 1] === '\\')) {
+      return true;
+    }
+
     if (str[index + 1] === '?' && /[\].+)]/.test(str[index])) {
       return true;
     }
