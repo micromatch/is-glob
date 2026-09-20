@@ -22,6 +22,11 @@ describe('isGlob', function() {
       assert(isGlob('abc/*.js'));
       assert(isGlob('@.(?:abc)'));
       assert(isGlob('@.(?!abc)'));
+      assert(isGlob('?')); // issue #21
+      assert(isGlob('?/test'));
+      assert(isGlob('foo/?/bar'));
+      assert(isGlob('??'));
+
     });
 
     it('should not match escaped globs', function() {
@@ -160,9 +165,9 @@ describe('isGlob', function() {
       assert(!isGlob('$(abc)'));
       assert(!isGlob('&(abc)'));
       assert(!isGlob('Who?.js'));
-      assert(!isGlob('? (abc)'));
-      assert(!isGlob('?.js'));
-      assert(!isGlob('abc/?.js'));
+      assert(isGlob('? (abc)')); // '?' at start is a glob (issue #21)
+      assert(isGlob('?.js')); // issue #21
+      assert(isGlob('abc/?.js')); // '?' path segment is a glob (issue #21)
 
       assert(isGlob('!&(abc)'));
       assert(isGlob('!*.js'));
@@ -241,7 +246,7 @@ describe('isGlob', function() {
     });
 
     it('should be false if it is a valid non-glob path:', function() {
-      assert(!isGlob('abc/?.js'));
+      assert(isGlob('abc/?.js')); // issue #21
       assert(!isGlob('abc/!.js'));
       assert(!isGlob('abc/@.js'));
       assert(!isGlob('abc/+.js'));
